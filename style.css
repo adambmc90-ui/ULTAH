@@ -1,0 +1,721 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&family=Great+Vibes&display=swap');
+
+:root {
+    --bg-color: #FFF8F5; 
+    --text-color: #5C3A3A; 
+    --primary-color: #D9AAB5; 
+    --secondary-color: #F3E5E1;
+    --accent-color: #E8B4C0;
+    --font-main: 'Playfair Display', serif; 
+    --font-body: 'Poppins', sans-serif; 
+    --font-script: 'Great Vibes', cursive;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: var(--font-body); 
+    background-color: var(--bg-color); 
+    color: var(--text-color); 
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    min-height: 100vh; 
+    padding: 20px 0; 
+    overflow-x: hidden; 
+    position: relative;
+}
+
+#glitter-container { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    pointer-events: none; 
+    z-index: -1; 
+}
+
+.glitter { 
+    position: absolute; 
+    background: var(--primary-color); 
+    border-radius: 50%; 
+    animation: fall linear infinite; 
+    opacity: 0; 
+}
+
+.glitter.love::before { 
+    content: '❤'; 
+    color: var(--primary-color); 
+    opacity: 0.6; 
+    font-size: 1.5em; 
+    position: absolute; 
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); 
+}
+
+@keyframes fall { 
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; } 
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } 
+}
+
+.main-container {
+    max-width: 800px; 
+    width: 90%; 
+    padding: 40px 20px; 
+    background-color: rgba(255, 255, 255, 0.85); 
+    backdrop-filter: blur(10px);
+    border-radius: 20px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); 
+    text-align: center; 
+    animation: fadeIn 1.5s ease-out; 
+    z-index: 1; 
+    position: relative;
+}
+
+@keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(20px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+#settings-btn { 
+    position: absolute; 
+    top: 20px; 
+    right: 20px; 
+    background: none; 
+    border: none; 
+    font-size: 1.5rem; 
+    cursor: pointer; 
+    z-index: 100; 
+    transition: transform 0.3s ease; 
+}
+
+#settings-btn:hover { 
+    transform: scale(1.2) rotate(15deg); 
+}
+
+#settings-panel { 
+    max-height: 0; 
+    overflow: hidden; 
+    transition: max-height 0.7s ease-in-out, margin-top 0.7s ease-in-out; 
+}
+
+#settings-panel.visible { 
+    max-height: 500px; 
+    margin-top: 20px; 
+}
+
+.header-text { 
+    font-family: var(--font-main); 
+    font-size: 2.8rem; 
+    color: var(--text-color); 
+    margin-bottom: 10px; 
+    animation: tracking-in-expand 1.2s cubic-bezier(0.215, 0.610, 0.355, 1.000) 0.5s both; 
+}
+
+@keyframes tracking-in-expand { 
+    0% { letter-spacing: -0.5em; opacity: 0; } 
+    40% { opacity: 0.6; } 
+    100% { opacity: 1; } 
+}
+
+.sub-header { 
+    font-size: 2.5rem; 
+    font-family: var(--font-script); 
+    color: var(--primary-color); 
+    margin-bottom: 30px; 
+    animation: text-focus-in 1s cubic-bezier(0.550, 0.085, 0.680, 0.530) 1.5s both; 
+}
+
+@keyframes text-focus-in { 
+    0% { filter: blur(12px); opacity: 0; } 
+    100% { filter: blur(0px); opacity: 1; } 
+}
+
+.controls-container { 
+    padding: 20px; 
+    background: var(--secondary-color); 
+    border-radius: 10px; 
+    border: 1px solid #fff; 
+}
+
+.control-item { 
+    margin-bottom: 15px; 
+} 
+
+.control-item label { 
+    display: block; 
+    margin-bottom: 8px; 
+    font-weight: bold; 
+    color: var(--text-color); 
+}
+
+.file-input { 
+    display: none; 
+}
+
+.custom-file-upload { 
+    border: 1px solid var(--primary-color); 
+    display: inline-block; 
+    padding: 8px 15px; 
+    cursor: pointer; 
+    border-radius: 5px; 
+    background-color: var(--primary-color); 
+    color: white; 
+    transition: background-color 0.3s; 
+}
+
+.custom-file-upload:hover { 
+    background-color: #c895a1; 
+}
+
+#file-chosen { 
+    margin-left: 10px; 
+    font-style: italic; 
+} 
+
+#audio-player { 
+    width: 100%; 
+    margin-top: 15px; 
+}
+
+.carousel-container { 
+    position: relative; 
+    width: 100%; 
+    height: 450px; 
+    margin: 30px 0; 
+    border-radius: 15px; 
+    overflow: hidden; 
+    background-color: var(--secondary-color); 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05) inset; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+}
+
+#carousel-placeholder { 
+    color: #888; 
+}
+
+.carousel-slide { 
+    display: none; 
+    width: 100%; 
+    height: 100%; 
+    animation: fadeEffect 1.5s; 
+} 
+
+.carousel-slide.active { 
+    display: block; 
+} 
+
+.carousel-slide img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+}
+
+@keyframes fadeEffect { 
+    from {opacity: .4} 
+    to {opacity: 1} 
+}
+
+.prev, .next { 
+    cursor: pointer; 
+    position: absolute; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    width: 40px; 
+    height: 40px; 
+    line-height: 40px; 
+    text-align: center; 
+    color: white; 
+    background-color: rgba(0, 0, 0, 0.3); 
+    font-weight: bold; 
+    font-size: 18px; 
+    transition: 0.6s ease; 
+    border-radius: 50%; 
+    user-select: none; 
+    z-index: 5; 
+}
+
+.prev { 
+    left: 15px; 
+} 
+
+.next { 
+    right: 15px; 
+} 
+
+.prev:hover, .next:hover { 
+    background-color: rgba(0,0,0,0.6); 
+}
+
+#message-button { 
+    margin-top: 20px; 
+    padding: 15px 30px; 
+    background: none; 
+    border: none; 
+    cursor: pointer; 
+    transition: transform 0.3s; 
+}
+
+#message-button:hover { 
+    transform: scale(1.1); 
+} 
+
+#message-button svg { 
+    width: 60px; 
+    height: 60px; 
+    fill: var(--primary-color); 
+}
+
+/* Timer Container - Enhanced Design */
+.timer-container { 
+    margin-top: 40px; 
+    padding: 30px 20px; 
+    background: linear-gradient(135deg, rgba(255, 248, 245, 0.9), rgba(243, 229, 225, 0.9));
+    border-radius: 20px; 
+    box-shadow: 0 8px 25px rgba(217, 170, 181, 0.15);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(217, 170, 181, 0.2);
+}
+
+.timer-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(217, 170, 181, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
+    animation: rotate 30s linear infinite;
+    z-index: -1;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.timer-title { 
+    font-family: var(--font-main); 
+    font-size: 1.5rem; 
+    color: var(--text-color); 
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+.timer-title::after {
+    content: '❤';
+    position: absolute;
+    top: -10px;
+    right: -25px;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+#love-timer { 
+    font-size: 1.5rem; 
+    font-weight: bold; 
+    color: var(--primary-color); 
+    margin-top: 15px; 
+    letter-spacing: 2px; 
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(217, 170, 181, 0.1);
+    position: relative;
+    display: inline-block;
+    min-width: 350px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    transition: transform 0.3s ease;
+}
+
+#love-timer:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(217, 170, 181, 0.2);
+}
+
+#love-timer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(217, 170, 181, 0.1), rgba(243, 229, 225, 0.1));
+    border-radius: 15px;
+    z-index: -1;
+}
+
+/* Timer Units Styling */
+.timer-unit {
+    display: inline-block;
+    margin: 0 5px;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.timer-unit:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(217, 170, 181, 0.3);
+    background: linear-gradient(to bottom, #ffffff, #f9f9f9);
+}
+
+.timer-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    display: block;
+    line-height: 1;
+}
+
+.timer-label {
+    font-size: 0.8rem;
+    color: var(--text-color);
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Timer Decorations */
+.timer-decoration {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    position: relative;
+}
+
+.timer-decoration::before,
+.timer-decoration::after {
+    content: '❤';
+    color: var(--primary-color);
+    font-size: 1rem;
+    margin: 0 15px;
+    opacity: 0.7;
+    animation: float 3s infinite ease-in-out;
+}
+
+.timer-decoration::after {
+    animation-delay: 1.5s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.timer-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.timer-hearts::before,
+.timer-hearts::after {
+    content: '❤';
+    position: absolute;
+    color: var(--primary-color);
+    opacity: 0.1;
+    font-size: 2rem;
+    animation: float-up 15s infinite linear;
+}
+
+.timer-hearts::before {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.timer-hearts::after {
+    right: 10%;
+    animation-delay: 5s;
+}
+
+@keyframes float-up {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-100px) rotate(360deg); }
+}
+
+.modal { 
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0; 
+    top: 0; 
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.6); 
+    backdrop-filter: blur(5px); 
+    animation: fadeIn 0.5s; 
+}
+
+.modal-content { 
+    background-color: #fefefe; 
+    margin: 10% auto; 
+    padding: 40px; 
+    width: 90%; 
+    max-width: 650px; 
+    border-radius: 10px; 
+    position: relative; 
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19); 
+    background-image: linear-gradient(to bottom, #fdfdfd, #f1f1f1); 
+    border: 1px solid #ddd; 
+}
+
+.modal-content::before { 
+    content: ''; 
+    position: absolute; 
+    top: 5px; 
+    left: 5px; 
+    right: 5px; 
+    bottom: 5px; 
+    border: 1px dashed #ccc; 
+    border-radius: 5px; 
+}
+
+.close-button { 
+    color: #aaa; 
+    position: absolute; 
+    top: 15px; 
+    right: 25px; 
+    font-size: 28px; 
+    font-weight: bold; 
+    cursor: pointer; 
+}
+
+.close-button:hover, .close-button:focus { 
+    color: black; 
+}
+
+.letter-content { 
+    font-family: var(--font-body); 
+    line-height: 1.8; 
+    font-size: 1rem; 
+    text-align: left; 
+}
+
+.letter-content .greeting { 
+    font-family: var(--font-script); 
+    font-size: 2.2rem; 
+    color: var(--primary-color); 
+    margin-bottom: 20px; 
+}
+
+.letter-content .signature { 
+    text-align: right; 
+    margin-top: 30px; 
+    font-style: italic; 
+}
+
+#cropperModal .modal-content { 
+    max-width: 90vw; 
+    text-align: center; 
+}
+
+#cropper-image-container { 
+    width: 100%; 
+    max-height: 60vh; 
+    margin-bottom: 20px; 
+}
+
+#crop-btn { 
+    font-size: 1rem; 
+    padding: 10px 20px; 
+    background-color: var(--primary-color); 
+    color: white; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    transition: background-color 0.3s;
+    
+    /* --- TAMBAHKAN DUA BARIS INI --- */
+    position: relative; 
+    z-index: 1000; /* Ini akan memastikan tombol berada di atas elemen cropper */
+}
+
+#crop-btn:hover { 
+    background-color: #c895a1; 
+}
+
+#crop-btn:disabled { 
+    background-color: #cccccc; 
+    color: #666666; 
+    cursor: not-allowed; 
+}
+
+/* Fix untuk menghilangkan efek seleksi teks saat klik */
+* {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Kecualikan elemen yang perlu bisa dipilih */
+input, textarea, .letter-content, #file-chosen {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+/* Hilangkan outline fokus */
+button:focus, a:focus {
+    outline: none;
+}
+/* =================================================== */
+/* === POP UP SURAT CINTA - VERSI FINAL & STABIL === */
+/* =================================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.5s;
+}
+
+.modal-content {
+    background-color: #fdfaf6;
+    margin: 5% auto;
+    padding: 50px 60px;
+    width: 90%;
+    max-width: 650px;
+    border-radius: 3px;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    border: 1px solid #d1c7b8;
+}
+
+.close-button {
+    color: #aaa;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.close-button:hover {
+    color: black;
+}
+
+.letter-content {
+    font-family: 'Garamond', 'Times New Roman', serif;
+    line-height: 1.8;
+    font-size: 1.15rem;
+    color: #4a3c31;
+}
+
+.letter-content .greeting {
+    font-family: var(--font-script);
+    font-size: 2.8rem;
+    color: #8c3a3a;
+    margin: 0 0 30px 0;
+    text-align: center;
+    font-weight: normal;
+}
+
+.letter-content .letter-body {
+    text-align: justify;
+}
+
+.letter-content p {
+    margin-bottom: 1.2em;
+}
+
+/* --- PERBAIKAN TOTAL UNTUK HURUF BESAR --- */
+
+/* Untuk Huruf "U" di Salam Pembuka */
+.drop-cap-greeting {
+    display: inline-block;
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 3rem;
+    color: #8c3a3a;
+    margin-right: 4px;
+    position: relative;
+    top: 8px; /* Sedikit turun agar sejajar */
+}
+
+/* Untuk Huruf "D" di Paragraf Pertama */
+.drop-cap {
+    float: left;
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 4.5rem;
+    line-height: 0.8;
+    color: #8c3a3a;
+    margin: 4px 8px 0 0; /* Jarak pas dari teks */
+}
+
+/* Untuk Huruf "D" di Tanda Tangan */
+.drop-cap-signature {
+    display: inline-block;
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: #8c3a3a;
+    margin-right: 5px;
+    position: relative;
+    top: 4px; /* Sedikit turun agar sejajar */
+}
+
+.signature {
+    text-align: right;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+.signature p {
+    margin-bottom: 2px;
+    text-align: right;
+}
+
+.signature .signature-name {
+    font-family: var(--font-script);
+    font-size: 2.5rem;
+    color: #8c3a3a;
+    margin-top: 20px;
+    font-weight: normal;
+}
+
+/* Sisa CSS (tidak berubah) */
+#cropperModal .modal-content { max-width: 90vw; text-align: center; }
+#cropper-image-container { width: 100%; max-height: 60vh; margin-bottom: 20px; }
+#crop-btn { font-size: 1rem; padding: 10px 20px; background-color: var(--primary-color); color: white; border: none; border-radius: 5px; cursor: pointer; transition: background-color 0.3s; }
+#crop-btn:hover { background-color: #c895a1; }
+#crop-btn:disabled { background-color: #cccccc; color: #666666; cursor: not-allowed; }

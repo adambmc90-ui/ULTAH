@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khusus Untukmu, Jasmine</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        #settings-btn, #settings-panel, #cropperModal {
+            display: none !important;
+        }
+        #carousel-placeholder {
+            display: none; /* Sembunyikan placeholder karena gambar sudah ada */
+        }
+        
+        #settings-btn, #settings-panel, #cropperModal {
+            display: none !important;
+        }
+        #carousel-placeholder {
+            display: none;
+        }
+        
+        /* TAMBAHKAN INI UNTUK SEMBUNYIKAN PEMUTAR LAGU 
+        */
+        #audio-player {
+            display: none;
+            
+        }
+    </style>
+</head>
+<body>
+    <div id="glitter-container"></div>
+    <div class="body-wrapper">
+        <div class="main-container">
+            <audio id="audio-player" src="asset/lagu.mp3" controls loop></audio>
+            
+            <h1 class="header-text">Barakallah Fii Umrikki</h1>
+            <h2 class="sub-header">Jasmine Zakiah Azzahrah</h2>
+            
+            <div class="carousel-container">
+                <div id="carousel-placeholder"><p>...</p></div>
+                
+                <div id="carousel-wrapper">
+                    <div class="carousel-slide">
+                        <img src="img/1.jpg" alt="Kenangan 1">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="img/2.jpg" alt="Kenangan 2">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="img/3.jpg" alt="Kenangan 3">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="img/4.jpg" alt="Kenangan 4">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="img/5.jpg" alt="Kenangan 5">
+                    </div>
+                    </div>
+                
+                <a class="prev" style="display: none;">&#10094;</a>
+                <a class="next" style="display: none;">&#10095;</a>
+            </div>
+            
+            <button id="message-button" title="Buka Pesan Spesial">
+                <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M462.3 62.6C407.5 15.9 326 24.3 275.7 76.2L256 96.5l-19.7-20.3C186.1 24.3 104.5 15.9 49.7 62.6c-62.8 53.6-66.1 149.8-9.9 207.9l193.5 199.8c12.5 12.9 32.8 12.9 45.3 0l193.5-199.8c56.3-58.1 53-154.3-9.8-207.9z"/></svg>
+            </button>
+            
+            <div class="timer-container">
+                <h3 class="timer-title">Waktu Kebersamaan Kita</h3>
+                <div id="love-timer">Menghitung...</div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="letterModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+             <div class="letter-content">
+                <p class="greeting"><span class="drop-cap-greeting"></span>untukmu, myMine...</p>
+                <div class="letter-body">
+                    <p><span class="drop-cap"></span>Di hari yang istimewa ini, aku ingin mengucapkan lebih dari sekadar kata. Terima kasih telah menjadi bagian terindah dalam perjalananku selama setahun ini. Setiap hari bersamamu adalah anugerah, sebuah babak baru yang lebih indah dari yang pernah kubayangkan.</p>
+                    <p>Kamu mengajarkanku banyak hal tentang sabar, tawa, dan arti dari sebuah 'rumah'. Kehadiranmu bukan hanya melengkapi, tapi juga menyempurnakan.</p>
+                    <p>Selamat ulang tahun, dan selamat hari jadi kita. Di usiamu yang ke-19, aku harap agar semua impianmu tercapai, dan aku bukan hanya berjanji tapi selalu ada di sisimu untuk mendukungmu. Terima kasih telah memilihku, dan mengizinkanku menjadi bagian dari duniamu. Aku tidak sabar untuk melewati lebih banyak tahun bersamamu.</p>
+                </div>
+                <div class="signature">
+                    <p><span class="drop-cap-signature"></span>dengan segenap hati,</p>
+                    <p>Your Boy,</p>
+                    <p class="signature-name">Adam Nugroho</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
